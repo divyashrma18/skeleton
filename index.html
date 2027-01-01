@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>X-ray</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <canvas id="hud"></canvas>
+    <p id="toast" role="status"></p>
+    <nav id="bar" aria-label="Controls">
+      <span class="mode">X-ray</span>
+      <i></i>
+      <button id="record" aria-label="Record video" title="Record (R)"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="#ff453a" stroke="none" /></svg></button>
+      <button id="clear" aria-label="Clear windows" title="Clear windows (C)"><svg viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5V3h3v1.500M4.500 4.500l.6 8.500h5.800l.6-8.500" /></svg></button>
+      <button id="camera" aria-label="Switch camera" title="Switch camera (V)"><svg viewBox="0 0 16 16"><rect x="2" y="4.500" width="8" height="7" rx="1.200" /><path d="M10 7.200l4-2v5.600l-4-2" /></svg></button>
+      <button id="full" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 16 16"><path d="M3 6V3h3M10 3h3v3M13 10v3h-3M6 13H3v-3" /></svg></button>
+      <button id="help" aria-label="Help" title="Help (?)">?</button>
+    </nav>
+    <section id="start">
+      <h1>X-ray</h1>
+      <p id="message">Pinch the air, drag a window, and see your bones. Video stays on this computer.</p>
+      <button id="go">Turn on camera</button>
+    </section>
+    <script type="module" src="/src/main.js"></script>
+    <script>
+      // Runs even when the app itself cannot load, e.g. when this file is opened directly.
+      addEventListener('load', () => setTimeout(() => {
+        if (window.xrayReady) return;
+        document.getElementById('message').textContent = 'This page needs its local server. Double-click start.command in the project folder, or run "npm run dev" there.';
+        document.getElementById('go').hidden = true;
+      }, 300));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #0b0a0d; color: #f2eff5; font: 13px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+#hud { touch-action: none; cursor: crosshair; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+button:focus-visible { outline: 2px solid #cdb8ff; outline-offset: 2px; }
+
+#bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 5px 7px; border-radius: 9px; background: rgb(18 16 20 / .84); }
+#bar .mode { padding: 6px 11px; border-radius: 6px; background: rgb(255 255 255 / .14); font-weight: 600; }
+#bar i { width: 1px; height: 18px; margin: 0 4px; background: rgb(255 255 255 / .16); }
+#bar button { display: grid; place-items: center; min-width: 32px; height: 32px; border-radius: 6px; color: #cfc9d6; }
+#bar button:hover { background: rgb(255 255 255 / .1); color: #fff; }
+#bar svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+#record.on { background: rgb(255 69 58 / .28); }
+
+#toast { position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%); width: max-content; max-width: 90vw; padding: 7px 13px; border-radius: 8px; background: rgb(18 16 20 / .84); opacity: 0; transition: opacity .25s; pointer-events: none; }
+#toast.on { opacity: 1; }
+
+#start { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; background: #0b0a0d; }
+#start h1 { font-size: 44px; font-weight: 600; letter-spacing: -.02em; }
+#start p { max-width: 38ch; font-size: 16px; color: #b9b2c2; }
+#start button { margin-top: 8px; padding: 12px 20px; border-radius: 8px; background: #e6dbff; color: #17131f; font-size: 15px; font-weight: 600; }
+#start button:disabled { opacity: .5; cursor: default; }
+[hidden] { display: none !important; }
